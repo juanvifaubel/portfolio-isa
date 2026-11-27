@@ -133,7 +133,7 @@ function galleryEntry() {
   });
   return {
     fields: {
-      fotosGalera: { es: [
+      fotosGaleria: { es: [
         asset('imagen.jpg', 'image/jpeg', 'images.ctfassets.net'),
         asset('video.mp4', 'video/mp4', 'videos.ctfassets.net'),
       ] },
@@ -150,18 +150,18 @@ test('carga en orden las imágenes y vídeos compartidos de la galería', () => 
 
 test('rechaza galerías vacías, archivos sin resolver, tipos y orígenes no permitidos', () => {
   const entry = galleryEntry();
-  entry.fields.fotosGalera.es = [];
+  entry.fields.fotosGaleria.es = [];
   assert.throws(() => parseGallery(entry), /al menos una imagen o vídeo/);
-  entry.fields.fotosGalera.es = [{ sys: { id: 'sin-resolver' } }];
+  entry.fields.fotosGaleria.es = [{ sys: { id: 'sin-resolver' } }];
   assert.throws(() => parseGallery(entry), /inválido o sin publicar/);
   const invalid = galleryEntry();
-  invalid.fields.fotosGalera.es[0].fields.file.es.contentType = 'application/pdf';
+  invalid.fields.fotosGaleria.es[0].fields.file.es.contentType = 'application/pdf';
   assert.throws(() => parseGallery(invalid), /inválido o sin publicar/);
-  invalid.fields.fotosGalera.es[0].fields.file.es.contentType = 'image/jpeg';
-  invalid.fields.fotosGalera.es[0].fields.file.es.url = 'https://example.com/image.jpg';
+  invalid.fields.fotosGaleria.es[0].fields.file.es.contentType = 'image/jpeg';
+  invalid.fields.fotosGaleria.es[0].fields.file.es.url = 'https://example.com/image.jpg';
   assert.throws(() => parseGallery(invalid), /origen no permitido/);
   const video = galleryEntry();
-  video.fields.fotosGalera.es[1].fields.file.es.url = 'https://example.com/video.mp4';
+  video.fields.fotosGaleria.es[1].fields.file.es.url = 'https://example.com/video.mp4';
   assert.throws(() => parseGallery(video), /origen no permitido/);
 });
 
@@ -179,7 +179,7 @@ test('rechaza URLs multimedia mal formadas o con credenciales, puertos y protoco
   assert.throws(() => parseCv(cv, 'es'), /origen no permitido/);
 
   const gallery = galleryEntry();
-  gallery.fields.fotosGalera.es[1].fields.file.es.url = 'https://videos.ctfassets.net:444/video.mp4';
+  gallery.fields.fotosGaleria.es[1].fields.file.es.url = 'https://videos.ctfassets.net:444/video.mp4';
   assert.throws(() => parseGallery(gallery), /origen no permitido/);
 });
 

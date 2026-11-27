@@ -9,7 +9,7 @@ export interface GalleryMedia {
 
 const gallerySchema = z.object({
     fields: z.object({
-        fotosGalera: z.object({ es: z.array(z.unknown()).min(1) }),
+        fotosGaleria: z.object({ es: z.array(z.unknown()).min(1) }),
     }),
 });
 
@@ -30,7 +30,7 @@ export function parseGallery(value: unknown): GalleryMedia[] {
         );
     }
 
-    return gallery.data.fields.fotosGalera.es.map(media => {
+    return gallery.data.fields.fotosGaleria.es.map(media => {
         const asset = assetSchema.safeParse(media);
         if (!asset.success || !/^(image|video)\//i.test(asset.data.fields.file.es.contentType)) {
             throw new ContentfulDataError(
@@ -58,7 +58,7 @@ export function parseGallery(value: unknown): GalleryMedia[] {
 
 export async function fetchGallery(): Promise<GalleryMedia[] | null> {
     const entry = await fetchSingleEntry(
-        "galeriaInicio",
+        "galeraInicio",
         1,
         new ContentfulDataError(
             "Debe haber una sola entrada de la galería publicada en Contentful.",
